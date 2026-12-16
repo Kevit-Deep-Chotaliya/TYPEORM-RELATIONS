@@ -1,10 +1,11 @@
-import { Column, Entity, OneToOne, PrimaryColumn } from "typeorm";
+import { Column, Entity, OneToMany, OneToOne, PrimaryGeneratedColumn } from "typeorm";
 import { Leader } from "../../leaders/entities/leader.entity";
+import { City } from "../../cities/entities/city.entity";
 
 @Entity({ name: "countries" })
 export class Country {
 
-    @PrimaryColumn()
+    @PrimaryGeneratedColumn()
     id: Number;
 
     @Column({ unique: true })
@@ -12,4 +13,7 @@ export class Country {
 
     @OneToOne(() => Leader, (leader) => leader.country)
     leader: Leader;
+
+    @OneToMany(() => City, (city) => city.country)
+    cities: City[];
 }

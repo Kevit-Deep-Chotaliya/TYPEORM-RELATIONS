@@ -14,6 +14,14 @@ export class CountriesService {
     async create(dto: CreateCountryDto) {
         const country =  this.countryRepository.create(dto);
 
-        return this.countryRepository.save(country);
+        return await this.countryRepository.save(country);
+    }
+    
+    async findAll() {
+        return this.countryRepository.find({
+            relations: {
+                cities: true,
+            }
+        });
     }
 }

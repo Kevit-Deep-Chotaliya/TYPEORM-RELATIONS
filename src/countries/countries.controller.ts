@@ -1,4 +1,4 @@
-import { Controller, Post } from '@nestjs/common';
+import { Body, Controller, Get, Post } from '@nestjs/common';
 import { CountriesService } from './countries.service';
 import { CreateCountryDto } from './dto/create-country.dto';
 
@@ -9,7 +9,12 @@ export class CountriesController {
     ){}
 
     @Post()
-    create(dto: CreateCountryDto) {
+    create(@Body() dto: CreateCountryDto) {
         return this.countriesService.create(dto);
+    }
+
+    @Get() 
+    findAll() {
+        return this.countriesService.findAll();
     }
 }

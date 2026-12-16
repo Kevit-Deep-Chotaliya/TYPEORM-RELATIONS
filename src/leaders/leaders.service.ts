@@ -12,6 +12,16 @@ export class LeadersService {
     ){}
 
     async create(dto: CreateLeaderDto) {
-        
+        const leader = this.leaderRepository.create(dto);
+
+        return await this.leaderRepository.save(leader);
+    }
+
+    async findAll() {
+        return await this.leaderRepository.find({
+            relations: {
+                country: true,
+            }
+        })
     }
 }

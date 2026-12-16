@@ -1,10 +1,10 @@
-import { Column, Entity, JoinColumn, OneToOne, PrimaryColumn } from "typeorm";
+import { Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn } from "typeorm";
 import { Country } from "../../countries/entities/country.entity";
 
 @Entity({ name: "leaders" })
 export class Leader {
 
-    @PrimaryColumn()
+    @PrimaryGeneratedColumn()
     id: Number;
 
     @Column({ unique: true })

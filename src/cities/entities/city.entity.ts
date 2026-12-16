@@ -1,9 +1,10 @@
-import { Column, Entity, PrimaryColumn } from "typeorm";
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Country } from "../../countries/entities/country.entity";
 
 @Entity({ name: "cities" })
 export class City {
 
-    @PrimaryColumn()
+    @PrimaryGeneratedColumn()
     id: Number;
 
     @Column()
@@ -11,4 +12,11 @@ export class City {
 
     @Column({ type: "text", nullable: true })
     description: string;
+
+    @Column({ name: "country_id" })
+    countryId: Number;
+
+    @ManyToOne(() => Country, (country) => country.cities)
+    @JoinColumn({ name: "country_id" })
+    country: Country;
 }

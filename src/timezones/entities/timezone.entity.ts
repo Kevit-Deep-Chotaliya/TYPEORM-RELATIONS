@@ -1,9 +1,9 @@
-import { Column, Entity, PrimaryColumn } from "typeorm";
+import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity({ name: "timezones" })
 export class Timezone {
 
-    @PrimaryColumn()
+    @PrimaryGeneratedColumn()
     id: Number;
 
     @Column({ unique: true })
