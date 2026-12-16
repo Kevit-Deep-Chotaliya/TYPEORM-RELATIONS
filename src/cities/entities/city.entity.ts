@@ -5,7 +5,7 @@ import { Country } from "../../countries/entities/country.entity";
 export class City {
 
     @PrimaryGeneratedColumn()
-    id: Number;
+    id: number;
 
     @Column()
     name: string;

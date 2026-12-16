@@ -6,5 +6,5 @@ export class CreateCityDto {
     name: string;
 
     @IsNumber()
-    countryId: Number;
+    countryId: number;
 }

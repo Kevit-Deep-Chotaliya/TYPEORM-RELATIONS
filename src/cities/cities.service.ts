@@ -18,6 +18,10 @@ export class CitiesService {
     }
 
     async finadAll() {
-        return await this.cityRepository.find()
+        return await this.cityRepository.find({
+            relations: {
+                country: true,
+            }
+        })
     }
 }

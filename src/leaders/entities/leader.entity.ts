@@ -5,7 +5,7 @@ import { Country } from "../../countries/entities/country.entity";
 export class Leader {
 
     @PrimaryGeneratedColumn()
-    id: Number;
+    id: number;
 
     @Column({ unique: true })
     name: string;

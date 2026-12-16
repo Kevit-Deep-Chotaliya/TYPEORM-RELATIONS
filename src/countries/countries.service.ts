@@ -21,6 +21,10 @@ export class CountriesService {
         return this.countryRepository.find({
             relations: {
                 cities: true,
+                countryTimezones: {
+                    timezone: true,
+                },
+                leader: true,
             }
         });
     }
