@@ -1,4 +1,5 @@
-import { Column, Entity, PrimaryColumn } from "typeorm";
+import { Column, Entity, OneToOne, PrimaryColumn } from "typeorm";
+import { Leader } from "../../leaders/entities/leader.entity";
 
 @Entity({ name: "countries" })
 export class Country {
@@ -6,9 +7,9 @@ export class Country {
     @PrimaryColumn()
     id: Number;
 
-    @Column()
+    @Column({ unique: true })
     name: string;
 
-    @Column({ type: "text", nullable: true })
-    description: string;
+    @OneToOne(() => Leader, (leader) => leader.country)
+    leader: Leader;
 }
